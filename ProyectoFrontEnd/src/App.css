@@ -4,10 +4,13 @@
     --color-fondo-oscuro: #111213;       
     --color-blanco: #ffffff;             
     
-    /* Tonos Mostaza Vibrantes */
+    /* Tonos Mostaza y Verde Vibrantes */
     --color-mustard-principal: #f5b027; 
     --color-mustard-hover: #ffca58;      
     --color-mustard-muted: rgba(245, 176, 39, 0.12); 
+    --color-verde-principal: #39a56c;
+    --color-verde-hover: #5dc08a;
+    --color-verde-muted: rgba(57, 165, 108, 0.14);
     
     --color-texto-main: #ffffff;
     --color-texto-secundario: #9ca3af;   
@@ -149,8 +152,8 @@ li button:first-of-type {
 }
 
 li button:first-of-type:hover {
-  background-color: var(--color-mustard-principal);
-  color: var(--color-fondo-oscuro);
+  background-color: var(--color-verde-principal);
+  color: var(--color-blanco);
 }
 
 
