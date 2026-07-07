@@ -27,8 +27,11 @@ function App() {
     }
   };
 
+//confirmacion de eliminacion
   const deleteItem = (id) => {
-    setItems(items.filter(item => item.id !== id));
+    if (window.confirm('¿Estás seguro de que deseas eliminar este elemento?')) {
+      setItems(items.filter(item => item.id !== id));
+    }
   };
 
   const editItem = (item) => {
@@ -42,6 +45,10 @@ function App() {
         addOrUpdateItem={addOrUpdateItem}
         itemToEdit={itemToEdit}
       />
+      
+      {/* contador de los elementos */}
+      <p className="counter">Total: {items.length}</p>
+      
       <List items={items} deleteItem={deleteItem} editItem={editItem} />
     </div>
   );

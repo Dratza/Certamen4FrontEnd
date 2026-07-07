@@ -17,6 +17,10 @@ function Form({ addOrUpdateItem, itemToEdit }) {
     if (inputValue.trim()) {
       addOrUpdateItem(inputValue);
       setInputValue("");
+    
+      //alerta 
+    } else {
+      alert("Por favor, ingresa un texto válido. No puede estar vacío ni contener solo espacios.");
     }
   };
 
