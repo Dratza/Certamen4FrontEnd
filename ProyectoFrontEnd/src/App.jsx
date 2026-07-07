@@ -6,6 +6,7 @@ import './App.css';
 function App() {
   const [items, setItems] = useState([]);
   const [itemToEdit, setItemToEdit] = useState(null);
+  const [searchTerm, setSearchTerm] = useState(""); // Estado para el buscador
 
   useEffect(() => {
     const storedItems =
@@ -23,7 +24,8 @@ function App() {
       itemToEdit.id ? { ...item, value } : item));
       setItemToEdit(null);
     } else {
-      setItems([...items, { id: Date.now(), value }]);
+      // Agregamos completeado
+      setItems([...items, { id: Date.now(), value, completed: false }]);
     }
   };
 
@@ -38,6 +40,25 @@ function App() {
     setItemToEdit(item);
   };
 
+  // Marcar como completado
+  const toggleComplete = (id) => {
+    setItems(items.map(item => 
+      item.id === id ? { ...item, completed: !item.completed } : item
+    ));
+  };
+
+  // Borrar todos los elementos
+  const deleteAll = () => {
+    if (items.length > 0 && window.confirm('¿Estás seguro de borrar TODOS los elementos?')) {
+      setItems([]);
+    }
+  };
+
+  // Filtrar según el buscador
+  const filteredItems = items.filter(item => 
+    item.value.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="App">
       <h1>CRUD con LocalStorage</h1>
@@ -48,8 +69,30 @@ function App() {
       
       {/* contador de los elementos */}
       <p className="counter">Total: {items.length}</p>
+
+      {/* Buscador */}
+      <input 
+        type="text" 
+        placeholder="Buscar elemento..." 
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className="search-input"
+      />
+
+      {/* Botón Borrar Todo */}
+      {items.length > 0 && (
+        <button onClick={deleteAll} className="delete-all-btn" style={{ marginLeft: '10px', backgroundColor: 'red', color: 'white' }}>
+          Borrar Todo
+        </button>
+      )}
       
-      <List items={items} deleteItem={deleteItem} editItem={editItem} />
+      {/*items filtrados*/}
+      <List 
+        items={filteredItems} 
+        deleteItem={deleteItem} 
+        editItem={editItem}
+        toggleComplete={toggleComplete} 
+      />
     </div>
   );
 }
